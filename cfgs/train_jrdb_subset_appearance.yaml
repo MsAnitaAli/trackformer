@@ -1,0 +1,25 @@
+# ── Dataset Configuration ────────────────────────────────────────────────
+dataset: jrdb_subset
+
+train_split: train_coco
+val_split: val_coco
+
+mot_path_train: data/JRDB_Subset_MOT
+mot_path_val: data/JRDB_Subset_MOT
+
+# ── Appearance & Fine-Tuning Flags ───────────────────────────────────────
+ego_augment: True
+lr: 0.00001
+lr_backbone: 0.0
+
+# ── RESUME FROM EGOHUMANS INSTEAD OF MOT20 ───────────────────────────────
+resume: 'models/egohumans_appearance/checkpoint_epoch_15.pth'
+resume_optim: False
+
+# ── Output Directory ─────────────────────────────────────────────────────
+output_dir: 'models/jrdb_subset_model' # we can pass it from CLI too.this will be overridden
+
+# ── Hyperparameters ──────────────────────────────────────────────────────
+epochs: 15
+lr_drop: 12
+batch_size: 2 # kept same as what we used in egohumans for experimental consistency

@@ -18,7 +18,7 @@ def build_model(args):
     elif args.dataset == 'coco_panoptic':
         num_classes = 250
     elif args.dataset in ['coco_person', 'mot', 'mot_crowdhuman', 'crowdhuman', 
-    'mot_coco_person', 'egohumans', 'egohumans_full']:# egohumans and egohumans_full are  added  
+    'mot_coco_person', 'egohumans', 'egohumans_full', 'jrdb_subset', 'jrdb']:# add new dataset here  
         # num_classes = 91
         num_classes = 20
         # num_classes = 1

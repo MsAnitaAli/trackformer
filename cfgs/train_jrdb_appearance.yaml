@@ -1,0 +1,24 @@
+# Stage 1: JRDB appearance adaptation from MOT20 checkpoint
+# Inherits cfgs/train.yaml, overrides only these values
+
+dataset: jrdb
+mot_path_train: data/JRDB_MOT
+mot_path_val: data/JRDB_MOT
+train_split: train_coco
+val_split: val_coco
+
+ego_augment: True
+lr: 2.0e-05
+lr_backbone: 2.0e-06
+start_epoch: 1
+epochs: 15
+lr_drop: 11
+batch_size: 2
+val_interval: 3
+save_model_interval: 3
+
+resume: models/mot20_crowdhuman_deformable_multi_frame/checkpoint_epoch_50.pth
+resume_optim: False
+output_dir: models/jrdb_appearance_seed1_stage1
+
+

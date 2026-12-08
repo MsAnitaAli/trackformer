@@ -40,6 +40,11 @@ ex.add_named_config('egotracks_prototype', 'cfgs/train_egotracks_prototype.yaml'
 ex.add_named_config('egohumans_full', 'cfgs/train_egohumans_full.yaml')
 # Added for appearance branch
 ex.add_named_config('egohumans_appearance', 'cfgs/train_egohumans_appearance.yaml')
+# Added for appearance branch for jrdb_subset
+ex.add_named_config('jrdb_subset_appearance', 'cfgs/train_jrdb_subset_appearance.yaml') # passing this from training command helps in picking right yaml file
+# Added for appearance branch for jrdb
+ex.add_named_config('jrdb_appearance', 'cfgs/train_jrdb_appearance.yaml')  # passing this from training command helps in picking right yaml file
+
 
 def train(args: Namespace) -> None:
     print(args)
@@ -57,7 +62,7 @@ def train(args: Namespace) -> None:
         # assert args.batch_size == 1
 
         if args.tracking_eval:
-            assert 'mot' in args.dataset or 'egohumans' in args.dataset
+            assert 'mot' in args.dataset or 'egohumans' in args.dataset or 'jrdb_subset' or 'jrdb' in args.dataset
 
     output_dir = Path(args.output_dir)
     if args.output_dir:

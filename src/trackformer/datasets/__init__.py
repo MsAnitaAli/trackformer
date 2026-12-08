@@ -35,6 +35,9 @@ def build_dataset(split: str, args: Namespace) -> Dataset:
     # Added for egohumans____________________
     elif args.dataset in ('egohumans', 'egohumans_full'):
         dataset = build_mot(split, args)
+    # Added for jrdb____________________
+    elif args.dataset in ('jrdb', 'jrdb_subset'):
+        dataset = build_mot(split, args)
     elif args.dataset == 'mot':
         dataset = build_mot(split, args)
     elif args.dataset == 'crowdhuman':
